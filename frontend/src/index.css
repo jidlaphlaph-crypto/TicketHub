@@ -1,0 +1,327 @@
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Outfit', 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  user-select: none;
+}
+
+.stage-bg {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  perspective: 1400px;
+  transition: background 0.4s ease;
+}
+
+.stage-bg.dark {
+  background: radial-gradient(circle at 30% 20%, #1e293b 0%, #090d16 55%, #030508 100%);
+  color: #f8fafc;
+}
+
+.stage-bg.light {
+  background: radial-gradient(circle at 30% 20%, #e0e7ff 0%, #f1f5f9 55%, #dbeafe 100%);
+  color: #0f172a;
+}
+
+/* Samsung Galaxy S25 Ultra Hardware Frame — Brushed Titanium Silverblue */
+.s25-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: min(91vh, 870px);
+  aspect-ratio: 9 / 19.3;
+  max-width: 94vw;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+}
+
+.s25-wrapper.tilted {
+  transform: rotateY(-11deg) rotateX(4deg) scale(0.96);
+}
+
+.s25-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 34px;
+  padding: 7px;
+  /* Titanium Silverblue brushed metallic gradient */
+  background: linear-gradient(
+    135deg,
+    #cbd5e1 0%,
+    #64748b 18%,
+    #94a3b8 38%,
+    #334155 56%,
+    #93c5fd 76%,
+    #475569 100%
+  );
+  box-shadow:
+    0 40px 90px -18px rgba(0, 0, 0, 0.8),
+    0 15px 35px -8px rgba(15, 23, 42, 0.6),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.42),
+    inset 0 0 0 3.5px rgba(15, 23, 42, 0.85);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Micro-machined antenna bands */
+.s25-antenna {
+  position: absolute;
+  width: 3px;
+  height: 5px;
+  background: rgba(15, 23, 42, 0.65);
+  z-index: 5;
+}
+.s25-antenna.top-left { left: -1px; top: 11%; }
+.s25-antenna.top-right { right: -1px; top: 11%; }
+.s25-antenna.bot-left { left: -1px; bottom: 11%; }
+.s25-antenna.bot-right { right: -1px; bottom: 11%; }
+
+/* Flat titanium side buttons */
+.s25-btn-vol-up,
+.s25-btn-vol-down,
+.s25-btn-power {
+  position: absolute;
+  right: -3.5px;
+  width: 3.5px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(to bottom, #94a3b8, #475569, #cbd5e1);
+  box-shadow: 1px 0 3px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.s25-btn-vol-up:active,
+.s25-btn-vol-down:active,
+.s25-btn-power:active {
+  transform: translateX(-1px);
+}
+
+.s25-btn-vol-up { top: 20%; height: 52px; }
+.s25-btn-vol-down { top: 28%; height: 52px; }
+.s25-btn-power { top: 39%; height: 42px; }
+
+/* Top earpiece speaker slit */
+.s25-earpiece {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 2.5px;
+  border-radius: 99px;
+  background: #0f172a;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12);
+  z-index: 105;
+}
+
+/* Bottom hardware edge (USB-C, speaker grille, S Pen silo) */
+.s25-bottom-edge {
+  position: absolute;
+  bottom: -6px;
+  left: 22px;
+  right: 22px;
+  height: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.s25-speaker-grille {
+  width: 28px;
+  height: 3px;
+  border-radius: 99px;
+  background: repeating-linear-gradient(90deg, #0f172a 0px, #0f172a 2px, transparent 2px, transparent 4px);
+}
+
+.s25-usbc {
+  width: 22px;
+  height: 4px;
+  border-radius: 3px;
+  background: #020617;
+  border: 0.5px solid rgba(255, 255, 255, 0.25);
+}
+
+.s25-spen-silo {
+  pointer-events: auto;
+  width: 18px;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #334155, #94a3b8);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.s25-spen-silo.ejected {
+  transform: translateY(6px);
+  background: linear-gradient(90deg, #38bdf8, #2563eb);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+}
+
+/* Inner AMOLED Screen */
+.s25-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #050814;
+  display: flex;
+  flex-direction: column;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Centered Punch-Hole Front Camera with subtle blue-iris lens reflection */
+.s25-punch-hole {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 32%, #38bdf8 0%, #0f172a 42%, #000000 100%);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.12), inset 0 0 3px rgba(56, 189, 248, 0.55);
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* App launch zoom animation */
+@keyframes appLaunchZoom {
+  0% {
+    opacity: 0.25;
+    transform: scale(0.84);
+    border-radius: 40px;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    border-radius: 0px;
+  }
+}
+
+.app-launch-anim {
+  animation: appLaunchZoom 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.phone-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.phone-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.phone-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 99px;
+}
+
+.glass-dark {
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+@keyframes spinRing {
+  0% {
+    stroke-dashoffset: 63;
+    transform: rotate(0deg);
+  }
+  50% {
+    stroke-dashoffset: 16;
+    transform: rotate(180deg);
+  }
+  100% {
+    stroke-dashoffset: 63;
+    transform: rotate(360deg);
+  }
+}
+
+.buy-ring-anim {
+  transform-origin: center;
+  animation: spinRing 0.85s linear infinite;
+}
+
+/* ── Material You / One UI 7 Ripple ── */
+@keyframes rippleBurst {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.15);
+  }
+  70% {
+    opacity: 0.3;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+/* ── Power-button wake flash ── */
+@keyframes wakeFlash {
+  0%   { opacity: 0.55; }
+  60%  { opacity: 0.18; }
+  100% { opacity: 0;    }
+}
+
+/* ── Lock-screen chevron bounce ── */
+@keyframes bounceUp {
+  0%, 100% { transform: translateY(0);   }
+  50%       { transform: translateY(-5px); }
+}
+
+/* ── Seat emissive ring pulse ── */
+@keyframes seatRingPulse {
+  0%, 100% { opacity: 0.75; transform: scale(1);    }
+  50%       { opacity: 1;    transform: scale(1.08); }
+}
+.seat-ring-pulse {
+  animation: seatRingPulse 1.4s ease-in-out infinite;
+}
